@@ -14,9 +14,12 @@ output "cluster" {
     name                       = data.aws_eks_cluster.cluster.name
     platform_version           = data.aws_eks_cluster.cluster.platform_version
     status                     = data.aws_eks_cluster.cluster.status
-    oidc_issuer_url            = data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer
-    oidc_provider_arn          = data.aws_iam_openid_connect_provider.cluster.arn
-    oidc_provider              = replace(data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer, "https://", "")
+    oidc = {
+      enabled           = local.nuon_dns.enabled
+      oidc_issuer_url   = data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer
+      oidc_provider_arn = local.nuon_dns.enabled ? data.aws_iam_openid_connect_provider.cluster[0].arn : null
+      oidc_provider     = replace(data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer, "https://", "")
+    }
 
     cluster_primary_security_group_id = data.aws_eks_cluster.cluster.vpc_config[0].cluster_security_group_id
     cluster_security_group_id         = data.aws_eks_cluster.cluster.vpc_config[0].cluster_security_group_id
