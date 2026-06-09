@@ -11,7 +11,7 @@ module "nuon_dns" {
   internal_root_domain  = var.internal_root_domain
   public_root_domain    = var.public_root_domain
   eks_cluster_name      = data.aws_eks_cluster.cluster.name
-  eks_oidc_provider_arn = data.aws_iam_openid_connect_provider.cluster.arn
+  eks_oidc_provider_arn = data.aws_iam_openid_connect_provider.cluster[0].arn
   region                = var.region
   vpc_id                = data.aws_vpc.vpc.id
   nuon_id               = var.nuon_id

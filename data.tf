@@ -28,7 +28,8 @@ data "aws_availability_zones" "available" {
 }
 
 data "aws_iam_openid_connect_provider" "cluster" {
-  url = data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer
+  count = local.nuon_dns.enabled ? 1 : 0
+  url   = data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer
 }
 
 locals {
